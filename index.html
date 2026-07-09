@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Yantara — Wearable warmth for period cramps</title>
+  <meta name="description" content="Yantara's ultra-slim menstrual heat patch sticks to your underwear and warms for up to 12 hours — drug-free, invisible under clothes, made for days that don't stop." />
+  <meta name="theme-color" content="#A12747" />
+
+  <!-- Google Fonts: Fraunces (display) + Nunito Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Favicon: inline lotus (no external file) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FFF8F3'/%3E%3Cpath d='M16 24C10 22 8 16 8 12c4 0 6 4 8 8 2-4 4-8 8-8 0 4-2 10-8 12Z' fill='%232E5B3C'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ================= SHARED SVG SYMBOLS ================= -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="grad-patch" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#FBEAF0" />
+        <stop offset="1" stop-color="#EAB9C7" />
+      </linearGradient>
+      <linearGradient id="grad-gel" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#EAF3EC" />
+        <stop offset="1" stop-color="#CFE6D5" />
+      </linearGradient>
+
+      <!-- Menstrual Heat Patch: rounded slim patch + lotus mark -->
+      <symbol id="ic-patch" viewBox="0 0 260 150">
+        <rect x="16" y="26" width="228" height="98" rx="49" fill="url(#grad-patch)" stroke="#D68DA1" stroke-width="1.6" />
+        <rect x="30" y="40" width="200" height="70" rx="35" fill="none" stroke="#C97E94" stroke-width="1.4" stroke-dasharray="1.5 8" opacity=".6" />
+        <g transform="translate(130,75) scale(0.9)" fill="#A12747">
+          <path d="M0 8 C -11 -1 -9 -17 0 -24 C 9 -17 11 -1 0 8 Z" />
+          <path d="M0 8 C -15 1 -22 -10 -20 -19 C -9 -17 -2 -6 0 8 Z" />
+          <path d="M0 8 C 15 1 22 -10 20 -19 C 9 -17 2 -6 0 8 Z" />
+          <path d="M0 8 C -21 3 -31 -3 -33 -10 C -22 -13 -10 -5 0 8 Z" opacity=".78" />
+          <path d="M0 8 C 21 3 31 -3 33 -10 C 22 -13 10 -5 0 8 Z" opacity=".78" />
+        </g>
+      </symbol>
+
+      <!-- Hydrating Brightening Gel: tube -->
+      <symbol id="ic-gel" viewBox="0 0 130 210">
+        <rect x="49" y="6" width="32" height="24" rx="5" fill="#2E5B3C" />
+        <path d="M49 30 h32 l9 16 h-50 z" fill="#DCEBE0" />
+        <rect x="34" y="46" width="62" height="158" rx="16" fill="url(#grad-gel)" stroke="#B9D6C0" stroke-width="1.4" />
+        <rect x="43" y="86" width="44" height="92" rx="9" fill="#FFFFFF" opacity=".8" />
+        <g transform="translate(65,110)" fill="#2E5B3C">
+          <path d="M0 5 C -7 0 -6 -11 0 -15 C 6 -11 7 0 0 5 Z" />
+          <path d="M0 5 C -10 1 -14 -6 -13 -12 C -6 -11 -1 -4 0 5 Z" />
+          <path d="M0 5 C 10 1 14 -6 13 -12 C 6 -11 1 -4 0 5 Z" />
+        </g>
+        <rect x="52" y="132" width="26" height="4" rx="2" fill="#A9C6B0" />
+        <rect x="48" y="142" width="34" height="3" rx="1.5" fill="#C3D9C8" />
+        <rect x="52" y="150" width="26" height="3" rx="1.5" fill="#C3D9C8" />
+      </symbol>
+
+      <!-- Line icons (24x24, stroke) -->
+      <symbol id="ic-warmth" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2 2.5 3 4.4 3 6.3A3 3 0 0 1 9 9.3C9 7.4 10 5.5 12 3Z"/><path d="M7.5 12c1.3 1.6 2 2.9 2 4.1a2 2 0 1 1-4 0c0-1.2.7-2.5 2-4.1Z"/><path d="M16.5 12c1.3 1.6 2 2.9 2 4.1a2 2 0 1 1-4 0c0-1.2.7-2.5 2-4.1Z"/></g></symbol>
+      <symbol id="ic-comfort" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 20s-7-4.4-7-9.2A3.8 3.8 0 0 1 12 8a3.8 3.8 0 0 1 7 2.8C19 15.6 12 20 12 20Z"/></symbol>
+      <symbol id="ic-flex" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14c3 0 4-8 8-8s4 8 8 8"/><path d="M17 11l3 3-3 3"/></g></symbol>
+      <symbol id="ic-discreet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8c4 6 12 6 16 0"/><path d="M12 14v3"/><path d="M7 12.5 5.5 15"/><path d="M17 12.5 18.5 15"/></g></symbol>
+      <symbol id="ic-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5 10 17.5 19 7"/></symbol>
+      <symbol id="ic-cross" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M7 7l10 10M17 7 7 17"/></symbol>
+      <symbol id="ic-briefcase" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8 7V5.5A1.5 1.5 0 0 1 9.5 4h5A1.5 1.5 0 0 1 16 5.5V7"/><path d="M3 12h18"/></g></symbol>
+      <symbol id="ic-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.3-4-1.6-7-1.6V18c3 0 5 .4 7 1.6"/><path d="M12 6c2-1.3 4-1.6 7-1.6V18c-3 0-5 .4-7 1.6Z"/></g></symbol>
+      <symbol id="ic-bus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="13" rx="2.5"/><path d="M4 11h16"/><path d="M8 20v-1M16 20v-1"/><circle cx="8.5" cy="14" r="1"/><circle cx="15.5" cy="14" r="1"/></g></symbol>
+      <symbol id="ic-cart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 11.2a1.5 1.5 0 0 0 1.5 1.2h8.1a1.5 1.5 0 0 0 1.5-1.2L21 8H6"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17.5" cy="20" r="1.3"/></g></symbol>
+    </defs>
+  </svg>
+
+  <!-- ================= ANNOUNCEMENT BAR ================= -->
+  <div class="announcement" role="note">
+    <span>Free shipping above ₹599</span><span aria-hidden="true">·</span>
+    <span>COD available</span><span aria-hidden="true">·</span>
+    <span>Ships in 24 hrs</span>
+  </div>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#top" aria-label="Yantara — home">Yantara</a>
+      <button class="cart-btn" id="cart-toggle" aria-label="Open cart" aria-haspopup="dialog">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-cart" /></svg>
+        <span class="cart-count" id="cart-count" data-count="0">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="top">
+      <div class="hero-ambient" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Yantara · Women's Wellness</p>
+          <h1 class="hero-title">Wearable warmth<br />for period cramps.</h1>
+          <p class="hero-sub">An ultra-slim heat patch that sticks to your underwear and warms for up to 12 hours — drug-free, invisible under clothes, made for days that don't stop.</p>
+          <div class="hero-cta">
+            <a href="#shop" class="btn btn-primary btn-glow" data-scroll>Shop the patch — ₹449</a>
+            <a href="#how" class="btn-link" data-scroll>See how it works ↓</a>
+          </div>
+          <ul class="chips" aria-label="Product highlights">
+            <li class="chip"><span class="dot-mark" aria-hidden="true"></span>Up to 12 hrs warmth</li>
+            <li class="chip"><span class="dot-mark" aria-hidden="true"></span>Drug-free</li>
+            <li class="chip"><span class="dot-mark" aria-hidden="true"></span>Ultra-slim &amp; discreet</li>
+          </ul>
+          <p class="hero-rating">
+            <span class="stars" aria-hidden="true">★★★★★</span>
+            <strong>4.8</strong> · Loved by 500+ women
+            <!-- TODO: sample figure, replace with real rating & count -->
+          </p>
+        </div>
+
+        <div class="hero-visual reveal" style="--d:1">
+          <div class="patch-stage">
+            <div class="warmth-glow" aria-hidden="true"></div>
+            <svg class="patch-art" viewBox="0 0 260 150" role="img" aria-label="Ultra-slim Yantara heat patch with a small lotus mark, radiating gentle warmth">
+              <use href="#ic-patch" />
+            </svg>
+            <!-- TODO: replace with real product photo of the heat patch -->
+          </div>
+          <p class="stage-caption">Ultra-slim. Sticks discreetly. Warms up to 12 hrs.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TRUST MARQUEE ================= -->
+    <div class="marquee" aria-label="Why women choose Yantara">
+      <div class="marquee-track">
+        <span>No pills</span><span class="sep">✿</span><span>No mess</span><span class="sep">✿</span><span>No bulk under clothes</span><span class="sep">✿</span><span>COD available</span><span class="sep">✿</span><span>Made for women</span><span class="sep">✿</span>
+        <span aria-hidden="true">No pills</span><span class="sep" aria-hidden="true">✿</span><span aria-hidden="true">No mess</span><span class="sep" aria-hidden="true">✿</span><span aria-hidden="true">No bulk under clothes</span><span class="sep" aria-hidden="true">✿</span><span aria-hidden="true">COD available</span><span class="sep" aria-hidden="true">✿</span><span aria-hidden="true">Made for women</span><span class="sep" aria-hidden="true">✿</span>
+      </div>
+    </div>
+
+    <!-- ================= PROBLEM -> SOLUTION ================= -->
+    <section class="section problem" id="problem">
+      <div class="wrap">
+        <h2 class="section-title reveal">The hot water bag can't come to your 10&nbsp;a.m. meeting.</h2>
+        <div class="scenes-grid">
+          <article class="scene-card reveal" style="--d:0">
+            <span class="scene-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-briefcase" /></svg></span>
+            <p>9:58 a.m. The meeting starts in two minutes. The cramps started an hour ago.</p>
+          </article>
+          <article class="scene-card reveal" style="--d:1">
+            <span class="scene-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-book" /></svg></span>
+            <p>Three hours at the exam desk. No standing up, no hot water bag, no pause button.</p>
+          </article>
+          <article class="scene-card reveal" style="--d:2">
+            <span class="scene-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-bus" /></svg></span>
+            <p>Window seat, six hours of highway. Comfort can't wait for the next stop.</p>
+          </article>
+        </div>
+        <p class="problem-payoff reveal">Yantara goes where you go.</p>
+      </div>
+    </section>
+
+    <!-- ================= HOW IT WORKS (animated demo) ================= -->
+    <section class="section how" id="how">
+      <div class="wrap">
+        <p class="eyebrow center reveal">How it works</p>
+        <h2 class="section-title center reveal">Peel. Stick. Wear.</h2>
+        <p class="section-lead center reveal">Three seconds of setup for up to twelve hours of warmth.</p>
+
+        <div class="how-demo reveal" id="how-demo" aria-live="off">
+          <div class="stage-frame">
+            <!-- Scene 1: PEEL -->
+            <div class="scene is-active" data-scene="0" role="img" aria-label="Step 1: peeling the film off the patch">
+              <svg viewBox="0 0 260 200" class="scene-svg">
+                <rect x="26" y="70" width="208" height="90" rx="45" fill="url(#grad-patch)" stroke="#D68DA1" stroke-width="1.6" />
+                <g transform="translate(130,115) scale(0.82)" fill="#A12747">
+                  <path d="M0 8 C -11 -1 -9 -17 0 -24 C 9 -17 11 -1 0 8 Z" />
+                  <path d="M0 8 C -15 1 -22 -10 -20 -19 C -9 -17 -2 -6 0 8 Z" />
+                  <path d="M0 8 C 15 1 22 -10 20 -19 C 9 -17 2 -6 0 8 Z" />
+                </g>
+                <g class="film">
+                  <path d="M26 115 Q26 70 71 70 L230 70 Q234 70 234 74 L60 160 Q26 160 26 115 Z" fill="#FFFFFF" opacity=".82" />
+                  <path d="M234 74 L60 160" fill="none" stroke="#E7C6D0" stroke-width="1.2" />
+                </g>
+              </svg>
+              <p class="scene-cap">1 · Peel off the film.</p>
+            </div>
+
+            <!-- Scene 2: STICK -->
+            <div class="scene" data-scene="1" role="img" aria-label="Step 2: sticking the patch onto underwear">
+              <svg viewBox="0 0 260 200" class="scene-svg">
+                <path d="M40 150 Q40 92 70 78 Q100 66 130 92 Q160 66 190 78 Q220 92 220 150 Q186 150 172 130 Q150 100 130 150 Q110 100 88 130 Q74 150 40 150 Z" fill="#FBEAF0" stroke="#E2A8B9" stroke-width="1.6" opacity=".9" transform="translate(0,4)" />
+                <path d="M52 96 Q130 74 208 96" fill="none" stroke="#E2A8B9" stroke-width="6" stroke-linecap="round" opacity=".7" />
+                <g class="drop-patch">
+                  <rect x="92" y="96" width="76" height="34" rx="17" fill="url(#grad-patch)" stroke="#D68DA1" stroke-width="1.4" />
+                  <g transform="translate(130,113) scale(0.5)" fill="#A12747">
+                    <path d="M0 8 C -11 -1 -9 -17 0 -24 C 9 -17 11 -1 0 8 Z" />
+                    <path d="M0 8 C -15 1 -22 -10 -20 -19 C -9 -17 -2 -6 0 8 Z" />
+                    <path d="M0 8 C 15 1 22 -10 20 -19 C 9 -17 2 -6 0 8 Z" />
+                  </g>
+                </g>
+              </svg>
+              <p class="scene-cap">2 · Stick it to your underwear.</p>
+            </div>
+
+            <!-- Scene 3: WEAR -->
+            <div class="scene" data-scene="2" role="img" aria-label="Step 3: wearing the patch as it warms for up to 12 hours">
+              <div class="scene-wear">
+                <div class="wear-glow" aria-hidden="true"></div>
+                <svg viewBox="0 0 150 200" class="walker">
+                  <circle cx="72" cy="34" r="15" fill="#33222A" />
+                  <path d="M72 50 C 52 55 47 92 55 150 L67 150 C 64 118 68 100 72 90 C 76 100 80 118 77 150 L89 150 C 97 92 92 55 72 50 Z" fill="#33222A" />
+                </svg>
+                <svg viewBox="0 0 120 120" class="ring" aria-hidden="true">
+                  <circle cx="60" cy="60" r="52" fill="none" stroke="#F2D3DD" stroke-width="8" />
+                  <circle class="ring-fill" cx="60" cy="60" r="52" fill="none" stroke="#A12747" stroke-width="8" stroke-linecap="round" stroke-dasharray="327" stroke-dashoffset="0" transform="rotate(-90 60 60)" />
+                  <text x="60" y="55" text-anchor="middle" class="ring-num">12</text>
+                  <text x="60" y="76" text-anchor="middle" class="ring-unit">hrs</text>
+                </svg>
+              </div>
+              <p class="scene-cap">3 · Wear it — gentle warmth for up to 12 hours.</p>
+            </div>
+          </div>
+
+          <div class="how-controls">
+            <div class="dots" role="tablist" aria-label="Demo steps">
+              <button class="dot is-on" data-step="0" role="tab" aria-selected="true" aria-label="Step 1: Peel"></button>
+              <button class="dot" data-step="1" role="tab" aria-selected="false" aria-label="Step 2: Stick"></button>
+              <button class="dot" data-step="2" role="tab" aria-selected="false" aria-label="Step 3: Wear"></button>
+            </div>
+            <button class="replay" id="how-replay" aria-label="Replay the demo">↻ Replay</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SHOP ================= -->
+    <section class="section shop" id="shop">
+      <div class="wrap">
+        <p class="eyebrow center reveal">Shop</p>
+        <h2 class="section-title center reveal">Pick your comfort.</h2>
+        <div class="products">
+          <!-- Patch -->
+          <article class="product reveal" style="--d:0">
+            <a class="product-media" href="product.html?id=patch" aria-label="View Menstrual Heat Patch">
+              <div class="warmth-glow soft" aria-hidden="true"></div>
+              <svg class="product-art" viewBox="0 0 260 150" role="img" aria-label="Menstrual Heat Patch"><use href="#ic-patch" /></svg>
+              <!-- TODO: replace with real product photo -->
+            </a>
+            <h3 class="product-name"><a href="product.html?id=patch">Menstrual Heat Patch</a></h3>
+            <p class="product-benefit">Wearable warmth for up to 12 hours.</p>
+            <p class="product-unit">10 single-use patches</p>
+            <div class="stars" role="img" aria-label="Rated 4.8 out of 5">★★★★★ <span>4.8</span></div>
+            <div class="product-foot">
+              <span class="price">₹449 <!-- TODO: final MRP --></span>
+              <button class="btn btn-primary" data-add="patch">Add to cart</button>
+            </div>
+          </article>
+
+          <!-- Comfort Kit (elevated) -->
+          <article class="product product--featured reveal" style="--d:1">
+            <span class="badge">Most popular · Save ₹99</span>
+            <a class="product-media" href="product.html?id=kit" aria-label="View Comfort Kit">
+              <div class="warmth-glow soft" aria-hidden="true"></div>
+              <div class="kit-art" role="img" aria-label="Comfort Kit: heat patch plus hydrating gel">
+                <svg class="kit-patch" viewBox="0 0 260 150"><use href="#ic-patch" /></svg>
+                <svg class="kit-gel" viewBox="0 0 130 210"><use href="#ic-gel" /></svg>
+              </div>
+              <!-- TODO: replace with real product photo -->
+            </a>
+            <h3 class="product-name"><a href="product.html?id=kit">Comfort Kit</a></h3>
+            <p class="product-benefit">The patch + the gel, together.</p>
+            <p class="product-unit">Patch (10) + gel (50 g)</p>
+            <div class="stars" role="img" aria-label="Rated 4.9 out of 5">★★★★★ <span>4.9</span></div>
+            <div class="product-foot">
+              <span class="price">₹699 <span class="price-was">₹798</span> <!-- TODO: final MRP --></span>
+              <button class="btn btn-primary" data-add="kit">Add to cart</button>
+            </div>
+          </article>
+
+          <!-- Gel -->
+          <article class="product reveal" style="--d:2">
+            <a class="product-media" href="product.html?id=gel" aria-label="View Hydrating Brightening Gel">
+              <svg class="product-art gel" viewBox="0 0 130 210" role="img" aria-label="Hydrating Brightening Gel tube"><use href="#ic-gel" /></svg>
+              <!-- TODO: replace with real product photo -->
+            </a>
+            <h3 class="product-name"><a href="product.html?id=gel">Hydrating Brightening Gel</a></h3>
+            <p class="product-benefit">Ayurvedic care for period-week skin.</p>
+            <p class="product-unit">50 g · paraben- &amp; sulphate-free</p>
+            <div class="stars" role="img" aria-label="Rated 4.7 out of 5">★★★★★ <span>4.7</span></div>
+            <div class="product-foot">
+              <span class="price">₹349 <!-- TODO: final MRP --></span>
+              <button class="btn btn-primary" data-add="gel">Add to cart</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BENEFITS GRID ================= -->
+    <section class="section benefits" id="benefits">
+      <div class="wrap">
+        <h2 class="section-title center reveal">Made to feel like relief you can wear.</h2>
+        <div class="benefits-grid">
+          <article class="benefit reveal" style="--d:0">
+            <span class="benefit-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-warmth" /></svg></span>
+            <h3>Instant warmth</h3>
+            <p>Warms up within minutes of sticking it on — no waiting for a kettle.</p>
+          </article>
+          <article class="benefit reveal" style="--d:1">
+            <span class="benefit-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-comfort" /></svg></span>
+            <h3>Soothing comfort</h3>
+            <p>A steady, gentle heat that stays with you through the day.</p>
+          </article>
+          <article class="benefit reveal" style="--d:2">
+            <span class="benefit-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-flex" /></svg></span>
+            <h3>Flexible &amp; convenient</h3>
+            <p>Bends with your body and moves the way you move.</p>
+          </article>
+          <article class="benefit reveal" style="--d:3">
+            <span class="benefit-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-discreet" /></svg></span>
+            <h3>Discreet &amp; lightweight</h3>
+            <p>Ultra-slim and invisible under clothes. No one needs to know.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= COMPARISON ================= -->
+    <section class="section compare" id="compare">
+      <div class="wrap">
+        <h2 class="section-title center reveal">Why a patch beats the old routine.</h2>
+        <div class="table-scroll reveal">
+          <table class="compare-table">
+            <caption class="sr-only">How the Yantara patch compares with a hot water bag and toughing it out</caption>
+            <thead>
+              <tr>
+                <th scope="col"><span class="sr-only">Feature</span></th>
+                <th scope="col" class="col-us">Yantara patch</th>
+                <th scope="col">Hot water bag</th>
+                <th scope="col">Toughing it out</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Works at your desk or on the go</th>
+                <td class="col-us"><svg class="yes" viewBox="0 0 24 24" aria-label="Yes"><use href="#ic-check" /></svg></td>
+                <td><svg class="no" viewBox="0 0 24 24" aria-label="No"><use href="#ic-cross" /></svg></td>
+                <td><span class="na" aria-label="Not offered">—</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Hands-free, stays in place</th>
+                <td class="col-us"><svg class="yes" viewBox="0 0 24 24" aria-label="Yes"><use href="#ic-check" /></svg></td>
+                <td><svg class="no" viewBox="0 0 24 24" aria-label="No"><use href="#ic-cross" /></svg></td>
+                <td><span class="na" aria-label="Not offered">—</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Warmth for up to 12 hours</th>
+                <td class="col-us"><svg class="yes" viewBox="0 0 24 24" aria-label="Yes"><use href="#ic-check" /></svg></td>
+                <td><span class="na">Needs reheating</span></td>
+                <td><span class="na" aria-label="Not offered">—</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Invisible under clothes</th>
+                <td class="col-us"><svg class="yes" viewBox="0 0 24 24" aria-label="Yes"><use href="#ic-check" /></svg></td>
+                <td><svg class="no" viewBox="0 0 24 24" aria-label="No"><use href="#ic-cross" /></svg></td>
+                <td><span class="na" aria-label="Not applicable">—</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Drug-free</th>
+                <td class="col-us"><svg class="yes" viewBox="0 0 24 24" aria-label="Yes"><use href="#ic-check" /></svg></td>
+                <td><svg class="yes" viewBox="0 0 24 24" aria-label="Yes"><use href="#ic-check" /></svg></td>
+                <td><svg class="yes" viewBox="0 0 24 24" aria-label="Yes"><use href="#ic-check" /></svg></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= REVIEWS ================= -->
+    <!-- SAMPLE REVIEWS — must be replaced with real customer reviews before launch -->
+    <section class="section reviews" id="reviews">
+      <div class="wrap">
+        <h2 class="section-title center reveal">Warmth, in their words.</h2>
+        <div class="reviews-viewport reveal">
+          <button class="rev-nav prev" id="rev-prev" aria-label="Previous reviews">‹</button>
+          <ul class="reviews-track" id="reviews-track">
+            <li class="review">
+              <div class="stars" aria-label="5 out of 5">★★★★★</div>
+              <p>"Stuck one on before a long shift and completely forgot it was there — just warm and comfortable."</p>
+              <p class="reviewer">Priya, Pune</p>
+            </li>
+            <li class="review">
+              <div class="stars" aria-label="5 out of 5">★★★★★</div>
+              <p>"Slips right under my jeans, no one can tell. The warmth lasts me through college."</p>
+              <p class="reviewer">Ananya, Bengaluru</p>
+            </li>
+            <li class="review">
+              <div class="stars" aria-label="4 out of 5">★★★★<span class="star-off">★</span></div>
+              <p>"So much easier than carrying a hot water bag on the metro every morning."</p>
+              <p class="reviewer">Meera, Delhi</p>
+            </li>
+            <li class="review">
+              <div class="stars" aria-label="5 out of 5">★★★★★</div>
+              <p>"The gel is lovely too. The Comfort Kit is what I reorder every month now."</p>
+              <p class="reviewer">Fatima, Hyderabad</p>
+            </li>
+            <li class="review">
+              <div class="stars" aria-label="5 out of 5">★★★★★</div>
+              <p>"Warms up fast and stays put. Exactly what I need on day one."</p>
+              <p class="reviewer">Sneha, Kolkata</p>
+            </li>
+          </ul>
+          <button class="rev-nav next" id="rev-next" aria-label="More reviews">›</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GEL SPOTLIGHT ================= -->
+    <section class="section gel-spotlight" id="gel-spotlight">
+      <div class="wrap gel-inner">
+        <div class="gel-media reveal">
+          <svg viewBox="0 0 130 210" role="img" aria-label="Hydrating Brightening Gel"><use href="#ic-gel" /></svg>
+          <!-- TODO: replace with real product photo -->
+        </div>
+        <div class="gel-copy reveal" style="--d:1">
+          <p class="eyebrow">The Comfort Kit</p>
+          <h2 class="section-title">The self-care half of period week.</h2>
+          <p>Niacinamide, hyaluronic acid and alpha arbutin in a light Ayurvedic gel — paraben- and sulphate-free.</p>
+          <p>Because the days that ask the most of you deserve a little extra care.</p>
+          <button class="btn btn-primary" data-add="kit">Add the Comfort Kit — save ₹99</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CYCLE BOX TEASER ================= -->
+    <section class="section cyclebox" id="cyclebox">
+      <div class="wrap cyclebox-card reveal">
+        <div>
+          <p class="eyebrow">Yantara Cycle Box</p>
+          <h2 class="section-title">It arrives before your cycle does.</h2>
+          <p>A monthly box that shows up right on time. Save 15%, skip or cancel anytime.</p>
+        </div>
+        <button class="btn btn-outline" data-notify>Notify me</button>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="section faq" id="faq">
+      <div class="wrap wrap-narrow">
+        <h2 class="section-title center reveal">Good questions, honest answers.</h2>
+        <div class="faq-list reveal">
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">How warm does it get?<span class="faq-mark" aria-hidden="true"></span></button>
+            <div class="faq-a"><p>A gentle, soothing warmth — comfortably warm against the skin, never hot. It settles in within a few minutes.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">Can it touch skin directly?<span class="faq-mark" aria-hidden="true"></span></button>
+            <div class="faq-a"><p>Place it on your underwear or over clothing, as directed on the pack. Follow the placement guidance printed on the box.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">How long can I wear one?<span class="faq-mark" aria-hidden="true"></span></button>
+            <div class="faq-a"><p>Each patch stays warm for up to 12 hours. Use one patch at a time and remove it as directed on the pack.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">Can teenagers use it?<span class="faq-mark" aria-hidden="true"></span></button>
+            <div class="faq-a"><p>Yes — it's made for everyday comfort. Younger users should have an adult read the pack instructions with them first.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">Who should avoid it?<span class="faq-mark" aria-hidden="true"></span></button>
+            <div class="faq-a"><p>Please avoid use during pregnancy, or if you have diabetes, poor circulation, or damaged or broken skin — as listed on the pack. If you're unsure, check with your doctor.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">Is it reusable?<span class="faq-mark" aria-hidden="true"></span></button>
+            <div class="faq-a"><p>Each patch is single-use. One box contains 10 patches.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EMAIL CAPTURE ================= -->
+    <section class="section email" id="email">
+      <div class="wrap wrap-narrow email-card reveal">
+        <h2 class="section-title">Get 10% off your first order.</h2>
+        <p>Join the list for the launch, cycle tips and the odd little treat. No spam, unsubscribe anytime.</p>
+        <form class="email-form" id="email-form" novalidate>
+          <label class="sr-only" for="email-input">Your email address</label>
+          <input id="email-input" type="email" name="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required />
+          <button class="btn btn-primary" type="submit">Get my 10% off</button>
+        </form>
+        <p class="email-success" id="email-success" role="status" hidden>✓ You're on the list — your 10% code is on its way. <!-- Demo: stored in localStorage only --></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <span class="wordmark">Yantara</span>
+        <p>Wearable warmth for the days that don't stop.</p>
+        <a class="ig" href="https://instagram.com/yantara.wellness" target="_blank" rel="noopener">@yantara.wellness</a>
+      </div>
+      <nav class="footer-links" aria-label="Policies">
+        <h3>Company</h3>
+        <!-- TODO: real policy pages -->
+        <a href="#">Privacy</a>
+        <a href="#">Returns &amp; Refunds</a>
+        <a href="#">Shipping</a>
+        <a href="#">Contact</a>
+      </nav>
+      <div class="footer-meta">
+        <h3>Yantara</h3>
+        <p>Marketed by Yantara, Barasat, West Bengal</p>
+        <p>FSSAI Lic. No. <!-- TODO: real FSSAI/licence number --> 00000000000000</p>
+        <p>Phone: <a href="tel:+910000000000"><!-- TODO: real number -->+91 00000 00000</a></p>
+      </div>
+    </div>
+    <p class="footer-legal">© <span id="year">2026</span> Yantara. This is a sample demo store. <!-- TODO: replace placeholders before launch --></p>
+  </footer>
+
+  <!-- ================= STICKY MOBILE BAR ================= -->
+  <div class="sticky-bar" id="sticky-bar" aria-hidden="true">
+    <div class="sticky-info">
+      <span class="sticky-name">Menstrual Heat Patch</span>
+      <span class="sticky-price">₹449</span>
+    </div>
+    <button class="btn btn-primary" data-add="patch">Add to cart</button>
+  </div>
+
+  <!-- ================= CART DRAWER ================= -->
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-label="Your cart" aria-hidden="true">
+    <header class="cart-head">
+      <h2>Your cart</h2>
+      <button class="cart-close" id="cart-close" aria-label="Close cart">✕</button>
+    </header>
+
+    <div class="ship-bar">
+      <p class="ship-msg" id="ship-msg">Add ₹599 more for free shipping.</p>
+      <div class="ship-track"><span class="ship-fill" id="ship-fill" style="width:0%"></span></div>
+    </div>
+
+    <div class="cart-items" id="cart-items"><!-- rendered by JS --></div>
+
+    <div class="cart-empty" id="cart-empty">
+      <p>Your cart is feeling light.</p>
+      <button class="btn btn-primary" data-add="patch">Add the patch — ₹449</button>
+    </div>
+
+    <footer class="cart-foot" id="cart-foot" hidden>
+      <div class="cart-subtotal"><span>Subtotal</span><strong id="cart-subtotal">₹0</strong></div>
+      <button class="btn btn-primary btn-block" id="checkout-btn">Checkout</button>
+      <p class="cart-note">COD available · Ships in 24 hrs</p>
+    </footer>
+  </aside>
+
+  <script src="store.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

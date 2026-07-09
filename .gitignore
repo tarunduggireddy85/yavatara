@@ -1,0 +1,24 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# Editor / IDE
+.vscode/
+.idea/
+*.sublime-*
+*.swp
+*~
+
+# Local tooling / harness
+.claude/
+
+# Dependencies & logs (not used by this static site, kept for safety)
+node_modules/
+npm-debug.log*
+*.log
+
+# Build output (none, but just in case)
+dist/
+.cache/

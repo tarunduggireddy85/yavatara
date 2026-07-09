@@ -1,0 +1,12 @@
+# Normalise line endings so the repo stays consistent across Windows/Mac/Linux
+* text=auto eol=lf
+
+# Binary types (add real product images here later)
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary

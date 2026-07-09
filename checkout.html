@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Checkout — Yantara</title>
+  <meta name="description" content="Secure checkout — Yantara sample store." />
+  <meta name="theme-color" content="#A12747" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FFF8F3'/%3E%3Cpath d='M16 24C10 22 8 16 8 12c4 0 6 4 8 8 2-4 4-8 8-8 0 4-2 10-8 12Z' fill='%232E5B3C'/%3E%3C/svg%3E" />
+</head>
+<body class="checkout-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="grad-patch" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBEAF0" /><stop offset="1" stop-color="#EAB9C7" /></linearGradient>
+      <linearGradient id="grad-gel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAF3EC" /><stop offset="1" stop-color="#CFE6D5" /></linearGradient>
+      <symbol id="ic-patch" viewBox="0 0 260 150">
+        <rect x="16" y="26" width="228" height="98" rx="49" fill="url(#grad-patch)" stroke="#D68DA1" stroke-width="1.6" />
+        <g transform="translate(130,75) scale(0.9)" fill="#A12747"><path d="M0 8 C -11 -1 -9 -17 0 -24 C 9 -17 11 -1 0 8 Z" /><path d="M0 8 C -15 1 -22 -10 -20 -19 C -9 -17 -2 -6 0 8 Z" /><path d="M0 8 C 15 1 22 -10 20 -19 C 9 -17 2 -6 0 8 Z" /></g>
+      </symbol>
+      <symbol id="ic-gel" viewBox="0 0 130 210">
+        <rect x="49" y="6" width="32" height="24" rx="5" fill="#2E5B3C" /><path d="M49 30 h32 l9 16 h-50 z" fill="#DCEBE0" />
+        <rect x="34" y="46" width="62" height="158" rx="16" fill="url(#grad-gel)" stroke="#B9D6C0" stroke-width="1.4" />
+        <g transform="translate(65,110)" fill="#2E5B3C"><path d="M0 5 C -7 0 -6 -11 0 -15 C 6 -11 7 0 0 5 Z" /><path d="M0 5 C -10 1 -14 -6 -13 -12 C -6 -11 -1 -4 0 5 Z" /><path d="M0 5 C 10 1 14 -6 13 -12 C 6 -11 1 -4 0 5 Z" /></g>
+      </symbol>
+      <symbol id="ic-cart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 11.2a1.5 1.5 0 0 0 1.5 1.2h8.1a1.5 1.5 0 0 0 1.5-1.2L21 8H6"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17.5" cy="20" r="1.3"/></g></symbol>
+      <symbol id="ic-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5 10 17.5 19 7"/></symbol>
+      <symbol id="ic-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></g></symbol>
+    </defs>
+  </svg>
+
+  <header class="site-header co-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="index.html" aria-label="Yantara — home">Yantara</a>
+      <span class="co-secure"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock" /></svg> Secure checkout</span>
+      <button class="cart-btn" id="cart-toggle" aria-label="Open cart" aria-haspopup="dialog">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-cart" /></svg>
+        <span class="cart-count" id="cart-count" data-count="0">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <!-- EMPTY CART -->
+    <div class="co-empty" id="co-empty" hidden>
+      <h1 class="section-title">Your cart is empty</h1>
+      <p>Add something warm and comforting first.</p>
+      <a class="btn btn-primary" href="index.html#shop">Browse the shop</a>
+    </div>
+
+    <!-- CHECKOUT -->
+    <form class="co-layout" id="co-form" novalidate hidden>
+      <div class="co-main">
+        <div class="co-top">
+          <h1 class="co-title">Checkout</h1>
+          <a class="co-back" href="index.html#shop">← Continue shopping</a>
+        </div>
+
+        <fieldset class="co-block">
+          <legend><span class="co-step">1</span> Contact</legend>
+          <div class="field">
+            <label for="co-email">Email</label>
+            <input id="co-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" />
+            <span class="field-error" data-for="co-email"></span>
+          </div>
+          <div class="field">
+            <label for="co-phone">Mobile number</label>
+            <input id="co-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="10-digit mobile number" />
+            <span class="field-error" data-for="co-phone"></span>
+          </div>
+        </fieldset>
+
+        <fieldset class="co-block">
+          <legend><span class="co-step">2</span> Shipping address</legend>
+          <div class="field">
+            <label for="co-name">Full name</label>
+            <input id="co-name" name="name" type="text" autocomplete="name" placeholder="Full name" />
+            <span class="field-error" data-for="co-name"></span>
+          </div>
+          <div class="field">
+            <label for="co-address">Address</label>
+            <input id="co-address" name="address" type="text" autocomplete="street-address" placeholder="House no., street, area" />
+            <span class="field-error" data-for="co-address"></span>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="co-city">City</label>
+              <input id="co-city" name="city" type="text" autocomplete="address-level2" placeholder="City" />
+              <span class="field-error" data-for="co-city"></span>
+            </div>
+            <div class="field">
+              <label for="co-state">State</label>
+              <input id="co-state" name="state" type="text" autocomplete="address-level1" placeholder="State" />
+              <span class="field-error" data-for="co-state"></span>
+            </div>
+            <div class="field">
+              <label for="co-pin">PIN code</label>
+              <input id="co-pin" name="pin" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="6" placeholder="6-digit PIN" />
+              <span class="field-error" data-for="co-pin"></span>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="co-block">
+          <legend><span class="co-step">3</span> Payment</legend>
+          <p class="co-demo-note"><strong>Demo store:</strong> no real payment is processed — placing the order simulates a successful purchase.</p>
+          <label class="pay-option">
+            <input type="radio" name="pay" value="cod" checked />
+            <span class="pay-label">Cash on Delivery</span>
+            <span class="pay-sub">Pay in cash when your order arrives.</span>
+          </label>
+          <label class="pay-option">
+            <input type="radio" name="pay" value="upi" />
+            <span class="pay-label">UPI</span>
+            <span class="pay-sub">Google Pay, PhonePe, Paytm &amp; more.</span>
+          </label>
+          <div class="pay-fields" id="pay-upi" hidden>
+            <div class="field">
+              <label for="co-upi">UPI ID</label>
+              <input id="co-upi" type="text" placeholder="yourname@bank" />
+              <span class="field-error" data-for="co-upi"></span>
+            </div>
+          </div>
+          <label class="pay-option">
+            <input type="radio" name="pay" value="card" />
+            <span class="pay-label">Credit / Debit Card</span>
+            <span class="pay-sub">Visa, Mastercard, RuPay.</span>
+          </label>
+          <div class="pay-fields" id="pay-card" hidden>
+            <div class="field">
+              <label for="co-card">Card number</label>
+              <input id="co-card" type="text" inputmode="numeric" maxlength="19" placeholder="1234 5678 9012 3456" />
+              <span class="field-error" data-for="co-card"></span>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="co-exp">Expiry</label>
+                <input id="co-exp" type="text" maxlength="5" placeholder="MM/YY" />
+                <span class="field-error" data-for="co-exp"></span>
+              </div>
+              <div class="field">
+                <label for="co-cvv">CVV</label>
+                <input id="co-cvv" type="text" inputmode="numeric" maxlength="3" placeholder="123" />
+                <span class="field-error" data-for="co-cvv"></span>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <button class="btn btn-primary btn-block co-place" id="place-order" type="submit">
+          Place order · <span id="co-place-total">₹0</span>
+        </button>
+        <p class="co-fineprint"><svg class="ic-inline" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock" /></svg> Your details stay in your browser. This is a demo — nothing is sent to a server.</p>
+      </div>
+
+      <!-- ORDER SUMMARY -->
+      <aside class="co-summary">
+        <h2>Order summary</h2>
+        <div class="co-items" id="co-items"></div>
+        <div class="co-totals">
+          <div class="co-row"><span>Subtotal</span><span id="co-subtotal">₹0</span></div>
+          <div class="co-row"><span>Shipping</span><span id="co-ship">—</span></div>
+          <div class="co-row co-row-total"><span>Total</span><strong id="co-total">₹0</strong></div>
+        </div>
+        <a class="co-edit" href="#" id="co-edit">Edit cart</a>
+      </aside>
+    </form>
+
+    <!-- CONFIRMATION -->
+    <section class="co-confirm" id="co-confirm" hidden>
+      <div class="co-confirm-card">
+        <div class="co-tick"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-check" /></svg></div>
+        <h1>Thank you, <span id="cf-name">friend</span>!</h1>
+        <p class="cf-lead">Your order is confirmed. We've noted it down and it ships in 24 hours.</p>
+        <div class="cf-meta">
+          <div><span>Order number</span><strong id="cf-order">YT-000000</strong></div>
+          <div><span>Confirmation sent to</span><strong id="cf-email">you@example.com</strong></div>
+          <div><span>Estimated delivery</span><strong id="cf-eta">3–5 days</strong></div>
+        </div>
+        <div class="cf-items" id="cf-items"></div>
+        <div class="cf-total"><span>Total paid</span><strong id="cf-total">₹0</strong></div>
+        <a class="btn btn-primary" href="index.html">Continue shopping</a>
+        <p class="cf-note">This is a sample store, so no real order was placed and no payment was taken.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer co-footer">
+    <p class="footer-legal">© <span id="year">2026</span> Yantara. Sample demo store · <a href="index.html">Home</a></p>
+  </footer>
+
+  <!-- cart drawer (shared) -->
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-label="Your cart" aria-hidden="true">
+    <header class="cart-head">
+      <h2>Your cart</h2>
+      <button class="cart-close" id="cart-close" aria-label="Close cart">✕</button>
+    </header>
+    <div class="ship-bar">
+      <p class="ship-msg" id="ship-msg">Spend ₹599 to unlock free shipping.</p>
+      <div class="ship-track"><span class="ship-fill" id="ship-fill" style="width:0%"></span></div>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-empty" id="cart-empty">
+      <p>Your cart is feeling light.</p>
+      <a class="btn btn-primary" href="index.html#shop">Browse the shop</a>
+    </div>
+    <footer class="cart-foot" id="cart-foot" hidden>
+      <div class="cart-subtotal"><span>Subtotal</span><strong id="cart-subtotal">₹0</strong></div>
+      <button class="btn btn-primary btn-block" id="checkout-btn">Checkout</button>
+      <p class="cart-note">COD available · Ships in 24 hrs</p>
+    </footer>
+  </aside>
+
+  <script src="store.js"></script>
+  <script src="checkout.js"></script>
+</body>
+</html>
